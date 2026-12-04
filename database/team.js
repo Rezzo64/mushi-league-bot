@@ -63,7 +63,7 @@ export async function loadTeamsInLimitedPickOrder() {
      LEFT JOIN player ON team.id = player.team AND player.role = 2 \
      WHERE team.active = 1 \
      GROUP BY team.id \
-     ORDER BY priciestCaptain DESC";
+     ORDER BY priciestCaptain DESC, RANDOM()";
 
   return await db.all(query);
 }
