@@ -11,9 +11,11 @@ import { loadPlayerStats } from "../database/pstat.js";
 import { loadDraft } from "../database/draft.js";
 import { loadAllPlayersEver, loadPlayerHistory } from "../database/player.js";
 import { loadPredictionsStandings } from "../database/prediction.js";
+import { loadMetadata } from "../database/metadata.js";
 
 const app = express();
-const port = 3001;
+const envPortExists = !!process.env.expressPort;
+const port = envPortExists ? process.env.expressPort : '3001';
 
 app.use(cors());
 
@@ -77,7 +79,13 @@ app.get("/api/players/:id", async (req, res) => {
   res.send(JSON.stringify(data));
 });
 
+app.get("/api/metadata", async (req, res) => {
+  const data = await loadMetadata();
+  res.set("Access-Control-Allow-Origin", "*");
+  res.send(JSON.stringify(data));
+});
+
 app.listen(port, async () => {
-  console.log(`Express server running on port ${port}...`);
+  console.log(`Express server running on port ${+port}...`);
   await openDb();
 });
